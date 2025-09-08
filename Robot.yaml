@@ -1,0 +1,5 @@
+tasks:
+BookingTask:
+robotTaskName: Run Booking
+
+condaConfigFile: conda.yaml

@@ -1,0 +1,25 @@
+*** Settings ***
+Library RPA.Browser.Selenium
+Library RPA.HTTP
+Library RPA.Robocorp.WorkItems
+
+*** Variables ***
+${PORTAL_URL} https://portal.autocab365.com/#/login
+${USERNAME} your-username
+${PASSWORD} your-password
+
+*** Tasks ***
+Run Booking
+Open Available Browser ${PORTAL_URL} chrome
+Input Text css=input#username ${USERNAME}
+Input Text css=input#password ${PASSWORD}
+Click Element css=body > app-root > login > div > div > div > div.bottom
+Wait Until Page Contains Element css=body > app-root > app-landing
+Click Element css=body > app-root > app-landing > launcher > div > div > div.internal-products > div > div:nth-child(1) > button
+Click Element css=#cdk-overlay-0 > cli-settings > div > div.overlay-footer > div > button
+Input Text css=input#pickup Test Pickup
+Input Text css=input#drop Test Drop
+Input Text css=input#time 10:00
+${fare}= Get Text css=body > app-root > app > div > booking > as-split > as-split-area:nth-child(2) > as-split > as-split-area.booking-panels-container.as-split-area > quote-panel > div > div.grid-2-col > div:nth-child(6)
+Log Fare is: ${fare}
+
